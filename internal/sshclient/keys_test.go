@@ -79,7 +79,7 @@ func TestEncryptedSessionKeyAskedOnce(t *testing.T) {
 // session key is offered.
 func TestSessionKeyBeforeAgentKeys(t *testing.T) {
 	keyring := agent.NewKeyring()
-	for i := 0; i < 8; i++ {
+	for i := 0; i < 16; i++ {
 		_, priv, _ := ed25519.GenerateKey(rand.Reader)
 		keyring.Add(agent.AddedKey{PrivateKey: priv, Comment: "unrelated"})
 	}
@@ -112,8 +112,8 @@ func TestSessionKeyBeforeAgentKeys(t *testing.T) {
 	}
 	c.Close()
 
-	// with that many agent keys and no session key, the server gives up;
-	// the error explains what to do
+	// with that many agent keys and no session key, the server gives up (since
+	// x/crypto 0.59 only after 12 rejected keys); the error explains what to do
 	_, other, _ := ed25519.GenerateKey(rand.Reader)
 	otherPub, _ := ssh.NewPublicKey(other.Public())
 	srvFull := sshtest.Start(t, &sshtest.Server{AuthorizedKeys: []ssh.PublicKey{otherPub}})
