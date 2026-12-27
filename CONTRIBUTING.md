@@ -92,7 +92,7 @@ Everything runs on GitHub Actions:
 
 | Workflow | When | What |
 |---|---|---|
-| `ci.yml` | every pull request into `main` | `make lint`, `make race` on Linux and macOS, Linux binaries as a downloadable artifact |
+| `ci.yml` | every pull request into `main` | `make lint`, `make race` on Linux (macOS is off for now: no free runners), Linux binaries as a downloadable artifact |
 | `autotag.yml` | every push to `main` (a merged pull request) | runs CI again, then `scripts/next-version.sh` picks the version from the commits since the last tag and pushes the tag |
 | `release.yml` | a new `vX.Y.Z` tag | tests, then GoReleaser builds Linux binaries for amd64 and arm64, `.deb` / `.rpm` / `.apk` packages and `checksums.txt`, and publishes the GitHub release with notes generated from the commits |
 
